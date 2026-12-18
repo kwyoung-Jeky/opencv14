@@ -18,15 +18,28 @@ def main():
     
     contours, _ = cv2.findContours(binary, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     
-    result = original.copy()
+    
      
     for cnt in contours:
         area =cv2.contourArea(cnt)
-        if area < 3000 :
+        if area < 10000 :
             continue    
         
+    result = original.copy()
+     
     
-    cv2.drawContours(result, [cnt], -1,(0,0,255),2)    
+    for contour in contours:
+        epsilon = 0.02 * cv2.arcLength(contour, True)
+        approx=cv2.approxPolyDP(contour,epsilon,True)  
+        vertices = len(approx)
+        if vertices > 4:
+            continue
+        # for point in approx:
+        #     x= point[0][0]
+        #     y= point[0][1]
+        #     cv2.circle(result,(x,y),5,(255,0,255),-1)
+        cv2.drawContours(result, [cnt], -1,(0,0,255),2) 
+        
     cv2.imshow("Result",result) 
     cv2.waitKey(0)
     cv2.destroyAllWindows()
