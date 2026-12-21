@@ -34,18 +34,35 @@ def main():
     lower_blue = np.array([90,100,100])
     upper_blue = np.array([120,255,255]) 
       
+    gray = cv2.cvtColor(original, cv2.COLOR_BGR2GRAY)
+    
+    # 2. 노이즈 제거(Blur)
+    blur = cv2.GaussianBlur(gray, (5, 5), 0)
+        
+    # 3. 이진화
+    _, binary = cv2.threshold(blur, 240, 255, cv2.THRESH_BINARY_INV)
+    
     
     
     for cnt in contours:
-        area =cv2.contourArea(cnt)
-        if area < 3000 :
+        area = cv2.contourArea(cnt)
+        perimeter = cv2.arcLength(cnt, True)
+        
+        if perimeter == 0 or area < 100:
             continue
-        cv2.drawContours(original,[cnt],-1,(0,0,255),2)       
+        
+        circularity = 4 * np.pi * area / (perimeter * perimeter)
+        
+        if circularity <= 0.5 :
+            continue
+                
+        
+        cv2.drawContours(original,[cnt],-1,(0,255,0),2)       
         
     result = cv2.resize(result, None, fx = 0.5, fy = 0.5)
-    #cv2.imshow("Original", original)
+    cv2.imshow("Original", original)
     #cv2.imshow("Mask", red_mask)    
-    cv2.imshow("Result",result)
+    #cv2.imshow("Result",result)
     cv2.waitKey(0)
     cv2.destroyAllWindows()
 
