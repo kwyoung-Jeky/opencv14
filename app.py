@@ -11,7 +11,7 @@ def main():
         print("동영상을 열수 없습니다")
         exit()
         
-    lower_Blue = np.array([90, 50, 50])
+    lower_Blue = np.array([90, 100, 100])
     upper_Blue = np.array([130, 255, 255])
         
     prev_centers = []  # 이전 프레임의 중심 좌표를 저장할 리스트
@@ -58,8 +58,8 @@ def main():
             for pcx, pcy in prev_centers:
                 distance = abs(cx- pcx) + abs(cy - pcy)
                 if distance < 80 :
-                    if cx > pcx:
-                        is_right_moving = True
+                    #if cx > pcx:
+                    is_right_moving = True
                     break
             if is_right_moving:
                 cv2.rectangle(frame, (x,y), (x+w, y+h), (0, 0, 255), 2)
