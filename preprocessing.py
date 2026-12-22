@@ -30,10 +30,13 @@ upper = Q3 + 1.5 * IQR
 df = df[(df['Age'] >= lower) & (df['Age'] <= upper)]
 
 print(df['Age'].describe())
+
 # 훈련에 사용할 컬럼 선택
 selected_columns = ['Survived', 'Pclass', 'Sex', 'Age', 'SibSp', 'Parch', 'Fare', 'Embarked']
 
+# 파생변수 추가
 df= df[selected_columns]
 df['FamilySize'] = df['SibSp'] + df['Parch'] + 1
 df.info()
-df.head(10)
+print(df.head(10))
+df.to_csv("dataset/titanic_preprocessed.csv")
