@@ -4,12 +4,15 @@ print(__name__)
 VERSION = 0.1
 
 # 하위 모듈 import 및 연결 : 패키지 import시 어떤 하위 모듈을 붙여 줄지 결정
-from . import game,capture,evaluate,prepare_dataset,train
+from . import game,capture,evaluate,prepare_dataset,train,train_transfer,model_transfer
 
 # 공개 범위 설정
 __all__ =[
     "game",
     "capture",
     "prepare_dataset",
-    "train"
+    "train",
+    "evaluate",
+    "train_transfer",
+    "model_transfer"
     ]

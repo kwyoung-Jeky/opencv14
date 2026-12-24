@@ -7,7 +7,7 @@ from rps.model import CLASSES
 
 
 @torch.inference_mode()
-def main():
+def run():
     model = load_model()
     loader = DataLoader(load_dataset('test'), batch_size=32, num_workers=0)
     criterion = nn.CrossEntropyLoss(reduction='sum')
@@ -28,4 +28,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    run()
