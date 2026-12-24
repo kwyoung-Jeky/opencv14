@@ -6,6 +6,15 @@ from PIL import Image
 from .common import load_model, predict
 from rps.model import CLASSES
 
+def show_menu():
+    print("===== 가위바위보 게임 =====")
+    print("1. 가위, 바위, 보 사진 찍기")
+    print("2. Train/Test Set 분류")
+    print("3. 모델 학습")
+    print("4. 가위바위보 게임 시작")
+    print("0. 종료")
+
+    return input("메뉴 선택 : ")
 
 def judge(player, computer):
     if player == computer:
