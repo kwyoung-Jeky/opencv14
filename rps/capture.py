@@ -1,3 +1,4 @@
+print(__name__)
 import cv2
 import time
 from pathlib import Path
@@ -28,14 +29,15 @@ count = 0
 capturing = False
 last_capture_time = 0
 
-while True:
+def run():
+    while True:
 
-    ret, frame = cap.read()
+        ret, frame = cap.read()
 
-    if not ret:
-        break
+        if not ret:
+            break
 
-    frame = cv2.flip(frame, 1)
+        frame = cv2.flip(frame, 1)
 
     # 화면 중앙에 촬영 영역 설정
     height, width = frame.shape[:2]
@@ -125,3 +127,6 @@ while True:
 
 cap.release()
 cv2.destroyAllWindows()
+
+if __name__ == '__main__':
+    run()

@@ -1,3 +1,4 @@
+print(__name__)
 import argparse
 import random
 import cv2

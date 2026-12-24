@@ -1,10 +1,11 @@
+print(__name__)
 import argparse
 import random
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
-from dataset.rps.model import SimpleCNN, CLASSES, IMAGE_SIZE
-from dataset.rps.common import load_dataset, MODEL_PATH
+from rps.model import SimpleCNN, CLASSES, IMAGE_SIZE
+from .common import load_dataset, MODEL_PATH
 
 
 def run_epoch(model, loader, criterion, optimizer=None):

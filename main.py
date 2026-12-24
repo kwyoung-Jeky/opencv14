@@ -1,31 +1,10 @@
-import cv2
+from rps import game
 
-face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+# main.py 파일을 실행하면, game 메뉴 출력
+# 1. 가위바위보 사진찍기
+# 2. train/test set 분류
+# 3. 모델 학습
+# 4. 가위 바위보 게임 시작
 
-cap = cv2.VideoCapture(0)
-
-
-if not cap.isOpened():
-    print("Web Cap Open Failed")
-    exit()
-    
-while True:
-    ret, frame = cap.read()
-    
-    if not ret:
-        break
-    
-    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-    
-    faces = face_cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(30,30))
-    
-    for (x,y,w,h) in faces :
-        cv2.rectangle(frame,(x,y),(x+w,y+h),(255,0,0), 2)
-    
-    cv2.imshow("Face Detection", frame)
-    
-    if cv2.waitKey(1) == 27:
-        break
-    
-cap.release()
-cv2.destroyAllWindows()
+# => 사용자가 1~4중에 실행하고자 하는 메뉴 선택시 해당 기능을 실행하도록 하기.
+game.main()

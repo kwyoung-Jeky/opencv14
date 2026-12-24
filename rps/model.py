@@ -1,3 +1,4 @@
+print(__name__)
 import torch.nn as nn
 
 IMAGE_SIZE = 64

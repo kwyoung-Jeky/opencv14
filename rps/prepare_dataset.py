@@ -1,3 +1,4 @@
+print(__name__)
 from pathlib import Path
 import random
 import shutil

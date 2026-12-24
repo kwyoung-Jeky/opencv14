@@ -1,8 +1,9 @@
+print(__name__)
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader
-from dataset.rps.common import load_model, load_dataset
-from dataset.rps.model import CLASSES
+from .common import load_model, load_dataset
+from rps.model import CLASSES
 
 
 @torch.inference_mode()

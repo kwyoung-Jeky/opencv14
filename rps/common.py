@@ -1,7 +1,8 @@
+print(__name__)
 from pathlib import Path
 import torch
 from torchvision import datasets, transforms
-from dataset.rps.model import SimpleCNN, IMAGE_SIZE, CLASSES
+from rps.model import SimpleCNN, IMAGE_SIZE, CLASSES
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / 'dataset' / 'processed'
