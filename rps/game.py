@@ -12,6 +12,7 @@ def show_menu():
     print("2. Train/Test Set 분류")
     print("3. 모델 학습")
     print("4. 가위바위보 게임 시작")
+    print("7. 모델 전이")
     print("8. 전이 학습")
     print("9. 모델 평가")
     print("0. 종료")
